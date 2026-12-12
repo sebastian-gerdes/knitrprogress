@@ -1,0 +1,5 @@
+export(indicator)
+export(update)
+export(finish)
+importFrom(stats,update)
+S3method(update,knitrprogress_indicator)

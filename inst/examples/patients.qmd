@@ -1,0 +1,27 @@
+---
+title: "Patient progress"
+format:
+  html:
+    self-contained: true
+execute:
+  echo: false
+  error: false
+---
+
+```{r}
+#| label: settings
+n_patients <- 3L
+seconds_per_patient <- 1
+```
+
+```{r}
+#| label: process-patients
+pb <- knitrprogress::indicator(n_patients, "Patient")
+for (i in seq_len(n_patients)) {
+  knitrprogress::update(pb)
+  Sys.sleep(seconds_per_patient)
+}
+knitrprogress::finish(pb)
+```
+
+Completed work for `r n_patients` patients.

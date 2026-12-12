@@ -1,0 +1,14 @@
+Package: knitrprogress
+Title: Report Loop Progress in the Render Console
+Version: 0.1.0
+Authors@R: person("Sebastian", "Gerdes", email = "sebastian.gerdes@posteo.de",
+    role = c("aut", "cre", "cph"))
+Description: Follow individual iterations of sequential loops while rendering
+    documents with 'knitr', including 'Quarto' documents. Each iteration
+    writes a start line and a completion line to standard error. Completion
+    lines report elapsed wall time and CPU time used by the current R process.
+License: MIT + file LICENSE
+URL: https://github.com/sebastian-gerdes/knitrprogress
+BugReports: https://github.com/sebastian-gerdes/knitrprogress/issues
+Encoding: UTF-8
+Imports: stats
