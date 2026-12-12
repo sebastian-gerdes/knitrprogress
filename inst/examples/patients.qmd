@@ -12,16 +12,16 @@ execute:
 #| label: settings
 n_patients <- 3L
 seconds_per_patient <- 1
+in_document <- TRUE
 ```
 
 ```{r}
 #| label: process-patients
-pb <- knitrprogress::indicator(n_patients, "Patient")
+pb <- knitrprogress::indicator(n_patients, "Patient", in_document = in_document)
 for (i in seq_len(n_patients)) {
-  knitrprogress::update(pb)
   Sys.sleep(seconds_per_patient)
+  knitrprogress::update(pb)
 }
-knitrprogress::finish(pb)
 ```
 
 Completed work for `r n_patients` patients.

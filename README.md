@@ -11,19 +11,25 @@ GitHub source, use `devtools::install_github("sebastian-gerdes/knitrprogress")`.
 ## Example
 
 ```r
-pb <- knitrprogress::indicator(n = 10, text = "Patient")
-for (i in seq_len(10)) {
-  knitrprogress::update(pb)
-  Sys.sleep(1)
+library(knitrprogress)
+pb <- indicator(2, "Patient")
+for (i in seq_len(2)) {
+  Sys.sleep(0.5)
+  update(pb)
 }
-knitrprogress::finish(pb)
 ```
 
-The next update or the final finish call reports the preceding item's wall
-time and CPU time, rounded to the nearest second. R CPU time covers user
-and system time in the current R process. External workers such as CmdStan
-are excluded. Call finish after successful processing. An unconditional
-on.exit(finish(pb)) would label an interrupted item as finished.
+Creating the indicator starts the first patient. Each update reports the
+completed patient and starts the next one if any remain. In loops written for
+version 0.1.0, move the update to the end of the loop body and omit the final
+finish call.
+
+Set `in_document = TRUE` in `indicator()` to also include the progress lines
+as ordinary chunk output in Quarto. Leave chunk output visible for these lines
+to appear. The default sends progress only to the render console.
+
+Wall time and R CPU time are rounded to the nearest second. CPU time covers
+user and system time in the current R process and excludes external workers.
 
 To try the bundled example after installation, run this in a writable directory:
 
@@ -33,4 +39,4 @@ file.copy(system.file("examples", "patients.qmd", package = "knitrprogress"),
 ```
 
 Open patients.qmd and click Render, or use `quarto render patients.qmd`.
-Expect six progress lines over about three seconds and a patient count in the HTML.
+Expect six progress lines over about three seconds in both the console and HTML.

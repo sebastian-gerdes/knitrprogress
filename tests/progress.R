@@ -5,12 +5,16 @@ err <- tempfile()
 writeLines(c(
   "library(knitrprogress)",
   "pb <- indicator(2, 'Patient')",
+  "cat('work 1\\n', file = stderr())",
   "update(pb)",
+  "cat('work 2\\n', file = stderr())",
   "update(pb)",
   "finish(pb)",
   "finish(pb)",
   "stopifnot(inherits(try(update(pb), silent = TRUE), 'try-error'))",
-  "finish(indicator(0))"
+  "finish(indicator(0))",
+  "pb <- indicator(1, 'Document', in_document = TRUE)",
+  "update(pb)"
 ), script)
 
 status <- system2(file.path(R.home("bin"), "Rscript"),
@@ -20,11 +24,16 @@ if (status != 0L) stop(paste(lines, collapse = "\n"))
 timing <- "[0-9]+h[0-5][0-9]m[0-5][0-9]s"
 completion <- paste0(" finished: elapsed walltime ", timing, ", R CPU time ", timing, "$")
 stopifnot(
-  length(readLines(out)) == 0L,
-  length(lines) == 5L, lines[1] == "",
+  length(lines) == 10L, lines[1] == "",
   lines[2] == "Patient 1 / 2 running ...",
-  grepl(paste0("^Patient 1 / 2", completion), lines[3]),
-  lines[4] == "Patient 2 / 2 running ...",
-  grepl(paste0("^Patient 2 / 2", completion), lines[5])
+  lines[3] == "work 1",
+  grepl(paste0("^Patient 1 / 2", completion), lines[4]),
+  lines[5] == "Patient 2 / 2 running ...",
+  lines[6] == "work 2",
+  grepl(paste0("^Patient 2 / 2", completion), lines[7]),
+  lines[8] == "",
+  lines[9] == "Document 1 / 1 running ...",
+  grepl(paste0("^Document 1 / 1", completion), lines[10]),
+  identical(readLines(out), lines[9:10])
 )
 unlink(c(script, out, err))
