@@ -17,27 +17,21 @@ indicator <- function(n, text = "Item", in_document = FALSE) {
   pb$text <- text
   pb$i <- 0
   pb$in_document <- in_document
-  pb$closed <- n == 0
-  if (!pb$closed) {
-    cat("\n", file = stderr())
-    start_item(pb)
-  }
+  pb$closed <- FALSE
   pb
 }
 
 update.knitrprogress_indicator <- function(object, ...) {
   pb <- object
-  if (pb$closed) {
-    stop("No active item to complete.", call. = FALSE)
+  if (pb$closed || pb$i >= pb$n) {
+    stop("No more items to start.", call. = FALSE)
   }
 
-  report_finished(pb)
-  pb$closed <- pb$i == pb$n
-  if (!pb$closed) start_item(pb)
-  invisible(pb)
-}
-
-start_item <- function(pb) {
+  if (pb$i > 0) {
+    report_finished(pb)
+  } else {
+    cat("\n", file = stderr())
+  }
   pb$i <- pb$i + 1
   pb$label <- paste(pb$text, pb$i, "/", pb$n)
   write_line(pb, paste(pb$label, "running ..."))
@@ -49,7 +43,7 @@ finish <- function(pb) {
   if (!inherits(pb, "knitrprogress_indicator")) {
     stop("Supply an indicator created by indicator().", call. = FALSE)
   }
-  if (!pb$closed) {
+  if (!pb$closed && pb$i > 0) {
     report_finished(pb)
   }
   pb$closed <- TRUE

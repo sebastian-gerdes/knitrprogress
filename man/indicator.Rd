@@ -19,18 +19,17 @@ finish(pb)
 \item{object, pb}{An indicator returned by \code{indicator()}.}
 \item{...}{Unused arguments of the \code{stats::update()} generic.}
 }
-\details{Creating the indicator starts the first item when the count is positive.
-Call \code{update(pb)} after completing each item. It reports the timings
-and starts the next item if one remains. The final update closes the indicator.
-Use \code{finish(pb)} to mark the active item complete and close early.
-Calling it on a closed indicator is harmless. Timings cover the interval between calls and
+\details{Call \code{update(pb)} immediately before starting each item and
+\code{finish(pb)} after the loop. Each update completes the previous item.
+Finishing twice is harmless. Timings cover the interval between calls and
 are rounded to the nearest second. CPU time measures user and system time
 in the current R process.}
 \value{An indicator environment. Update and finish return it invisibly.}
 \examples{
-pb <- indicator(2, "Patient")
+pb <- indicator(2, "Patient", in_document = TRUE)
 for (i in seq_len(2)) {
-  Sys.sleep(0.01)
   update(pb)
+  Sys.sleep(0.01)
 }
+finish(pb)
 }

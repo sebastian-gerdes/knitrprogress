@@ -12,17 +12,16 @@ GitHub source, use `devtools::install_github("sebastian-gerdes/knitrprogress")`.
 
 ```r
 library(knitrprogress)
-pb <- indicator(2, "Patient")
+pb <- indicator(2, "Patient", in_document = TRUE)
 for (i in seq_len(2)) {
-  Sys.sleep(0.5)
   update(pb)
+  Sys.sleep(0.5)
 }
+finish(pb)
 ```
 
-Creating the indicator starts the first patient. Each update reports the
-completed patient and starts the next one if any remain. In loops written for
-version 0.1.0, move the update to the end of the loop body and omit the final
-finish call.
+Call `update(pb)` before each patient to report any previous patient and start
+timing the current one. After the loop, `finish(pb)` reports the last patient.
 
 Set `in_document = TRUE` in `indicator()` to also include the progress lines
 as ordinary chunk output in Quarto. Leave chunk output visible for these lines

@@ -1,6 +1,6 @@
 Package: knitrprogress
 Title: Report Loop Progress in the Render Console
-Version: 0.2.0
+Version: 0.3.0
 Authors@R: person("Sebastian", "Gerdes", email = "sebastian.gerdes@posteo.de",
     role = c("aut", "cre", "cph"))
 Description: Follow individual iterations of sequential loops while rendering
